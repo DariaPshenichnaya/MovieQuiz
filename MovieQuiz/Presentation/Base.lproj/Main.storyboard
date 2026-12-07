@@ -115,7 +115,10 @@
                     <connections>
                         <outlet property="counterLabel" destination="srV-7G-j2z" id="4s3-d8-PUq"/>
                         <outlet property="imageView" destination="3D1-0U-dyi" id="wBP-ub-gGT"/>
+                        <outlet property="noButton" destination="vsS-TD-zdT" id="FQ6-YE-a01"/>
+                        <outlet property="quizContentView" destination="vkv-LN-TnA" id="FQ6-YE-a02"/>
                         <outlet property="textLabel" destination="mLq-dO-aBi" id="Pp6-QA-Kmd"/>
+                        <outlet property="yesButton" destination="puA-aL-9KS" id="FQ6-YE-a03"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>

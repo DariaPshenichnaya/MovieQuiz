@@ -13,6 +13,9 @@
 		660000000000000000000004 /* StatisticService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 660000000000000000000008 /* StatisticService.swift */; };
 		660000000000000000000009 /* QuizQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66000000000000000000000B /* QuizQuestion.swift */; };
 		66000000000000000000000A /* QuestionFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66000000000000000000000C /* QuestionFactory.swift */; };
+		66000000000000000000000D /* NetworkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 660000000000000000000010 /* NetworkClient.swift */; };
+		66000000000000000000000E /* MoviesLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 660000000000000000000011 /* MoviesLoader.swift */; };
+		66000000000000000000000F /* MostPopularMovies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 660000000000000000000012 /* MostPopularMovies.swift */; };
 		411E19822F674AC80095E94C /* YS Display-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 411E19802F674AC80095E94C /* YS Display-Medium.ttf */; };
 		411E19832F674AC80095E94C /* YS Display-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 411E197F2F674AC80095E94C /* YS Display-Bold.ttf */; };
 		AD1ABAB22831907B00B3E448 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1ABAB12831907B00B3E448 /* AppDelegate.swift */; };
@@ -33,6 +36,9 @@
 		660000000000000000000008 /* StatisticService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticService.swift; sourceTree = "<group>"; };
 		66000000000000000000000B /* QuizQuestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizQuestion.swift; sourceTree = "<group>"; };
 		66000000000000000000000C /* QuestionFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionFactory.swift; sourceTree = "<group>"; };
+		660000000000000000000010 /* NetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkClient.swift; sourceTree = "<group>"; };
+		660000000000000000000011 /* MoviesLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoviesLoader.swift; sourceTree = "<group>"; };
+		660000000000000000000012 /* MostPopularMovies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MostPopularMovies.swift; sourceTree = "<group>"; };
 		411E197F2F674AC80095E94C /* YS Display-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YS Display-Bold.ttf"; sourceTree = "<group>"; };
 		411E19802F674AC80095E94C /* YS Display-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YS Display-Medium.ttf"; sourceTree = "<group>"; };
 		AD1ABAAE2831907B00B3E448 /* MovieQuiz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieQuiz.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -74,6 +80,7 @@
 				660000000000000000000005 /* AlertModel.swift */,
 				660000000000000000000006 /* GameRecord.swift */,
 				66000000000000000000000B /* QuizQuestion.swift */,
+				660000000000000000000012 /* MostPopularMovies.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -81,6 +88,8 @@
 		6113423A2B701CF8003FC2A4 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				660000000000000000000011 /* MoviesLoader.swift */,
+				660000000000000000000010 /* NetworkClient.swift */,
 				66000000000000000000000C /* QuestionFactory.swift */,
 				660000000000000000000008 /* StatisticService.swift */,
 			);
@@ -228,6 +237,9 @@
 				660000000000000000000004 /* StatisticService.swift in Sources */,
 				660000000000000000000009 /* QuizQuestion.swift in Sources */,
 				66000000000000000000000A /* QuestionFactory.swift in Sources */,
+				66000000000000000000000D /* NetworkClient.swift in Sources */,
+				66000000000000000000000E /* MoviesLoader.swift in Sources */,
+				66000000000000000000000F /* MostPopularMovies.swift in Sources */,
 				AD5EE5DE284D7887003966EF /* UIColor+Extensions.swift in Sources */,
 				AD7AFA552836189F00399704 /* Array+Extensions.swift in Sources */,
 				AD1ABAB62831907B00B3E448 /* MovieQuizViewController.swift in Sources */,

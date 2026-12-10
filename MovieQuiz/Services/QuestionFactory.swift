@@ -1,7 +1,8 @@
 import Foundation
 
 @MainActor
-protocol QuestionFactoryProtocol {
+protocol QuestionFactoryProtocol: AnyObject {
+    var delegate: QuestionFactoryDelegate? { get set }
     var questionCount: Int { get }
     func loadData()
     func prepareRound()
@@ -23,7 +24,7 @@ final class QuestionFactory: QuestionFactoryProtocol {
 
     private typealias Film = (imageURL: URL, rating: Double)
 
-    private weak var delegate: QuestionFactoryDelegate?
+    weak var delegate: QuestionFactoryDelegate?
     private let moviesLoader: MoviesLoading
     private let networkClient = NetworkClient()
     private var movies: [Film] = []
@@ -31,9 +32,8 @@ final class QuestionFactory: QuestionFactoryProtocol {
 
     let questionCount = 10
 
-    init(moviesLoader: MoviesLoading, delegate: QuestionFactoryDelegate) {
+    init(moviesLoader: MoviesLoading) {
         self.moviesLoader = moviesLoader
-        self.delegate = delegate
     }
 
     func loadData() {

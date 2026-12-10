@@ -9,14 +9,16 @@ final class UITestQuestionFactory: QuestionFactoryProtocol {
 
     weak var delegate: QuestionFactoryDelegate?
     let questionCount = 10
+    private let posterNames = ["The Godfather", "The Dark Knight"]
+    private let posterCompressionQuality: CGFloat = 0.9
 
-    private lazy var questions = ["The Godfather", "The Dark Knight"].compactMap { name -> QuizQuestion? in
-        guard let image = UIImage(named: name)?.jpegData(compressionQuality: 0.9) else { return nil }
+    private lazy var questions = posterNames.compactMap { name -> QuizQuestion? in
+        guard let image = UIImage(named: name)?.jpegData(compressionQuality: posterCompressionQuality) else { return nil }
         return QuizQuestion(image: image, text: "Рейтинг этого фильма больше, чем 7?", correctAnswer: true)
     }
 
     func loadData() {
-        guard questions.count == 2 else {
+        guard questions.count == posterNames.count else {
             delegate?.didFailToLoadData(with: FixtureError.posterUnavailable)
             return
         }

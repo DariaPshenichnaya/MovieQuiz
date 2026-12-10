@@ -39,11 +39,11 @@ final class MovieQuizViewController: UIViewController {
     }
 
     @IBAction private func yesButtonClicked(_ sender: UIButton) {
-        presenter.answer(true)
+        presenter.getAnswer(for: true)
     }
 
     @IBAction private func noButtonClicked(_ sender: UIButton) {
-        presenter.answer(false)
+        presenter.getAnswer(for: false)
     }
 
     private func makePresenter() -> MovieQuizPresenter {

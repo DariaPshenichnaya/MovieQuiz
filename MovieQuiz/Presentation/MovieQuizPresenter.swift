@@ -11,6 +11,18 @@ protocol MovieQuizViewProtocol: AnyObject {
 
 @MainActor
 final class MovieQuizPresenter {
+    private enum AlertText {
+        static let networkErrorTitle = "Что-то пошло не так("
+        static let networkErrorMessage = "Невозможно загрузить данные"
+        static let retryButton = "Попробовать еще раз"
+        static let resultsTitle = "Этот раунд окончен!"
+        static let replayButton = "Сыграть еще раз"
+        static let resultLabel = "Ваш результат:"
+        static let gamesCountLabel = "Количество сыгранных квизов:"
+        static let recordLabel = "Рекорд:"
+        static let accuracyLabel = "Средняя точность:"
+    }
+
     private weak var view: MovieQuizViewProtocol?
     private let questionFactory: QuestionFactoryProtocol
     private let statisticService: StatisticServiceProtocol
@@ -36,7 +48,7 @@ final class MovieQuizPresenter {
         loadMovies()
     }
 
-    func answer(_ givenAnswer: Bool) {
+    func getAnswer(for givenAnswer: Bool) {
         guard let currentQuestion = currentQuestion, !isShowingAnswer else { return }
         isShowingAnswer = true
 
@@ -87,11 +99,11 @@ final class MovieQuizPresenter {
     private func showNetworkError() {
         view?.hideLoadingIndicator()
         let model = AlertModel(
-            title: "Что-то пошло не так(",
-            message: "Невозможно загрузить данные",
-            buttonText: "Попробовать еще раз"
+            title: AlertText.networkErrorTitle,
+            message: AlertText.networkErrorMessage,
+            buttonText: AlertText.retryButton
         ) { [weak self] in
-            guard let self = self else { return }
+            guard let self else { return }
             if self.hasLoadedMovies {
                 self.requestCurrentQuestion()
             } else {
@@ -105,25 +117,27 @@ final class MovieQuizPresenter {
         let questionCount = questionFactory.questionCount
         statisticService.store(correct: correctAnswers, total: questionCount)
         var lines = [
-            "Ваш результат: \(correctAnswers)/\(questionCount)",
-            "Количество сыгранных квизов: \(statisticService.gamesCount)"
+            "\(AlertText.resultLabel) \(correctAnswers)/\(questionCount)",
+            "\(AlertText.gamesCountLabel) \(statisticService.gamesCount)"
         ]
         if let record = statisticService.bestGame {
-            lines.append("Рекорд: \(record.correct)/\(record.total) (\(record.date.dateTimeString))")
+            lines.append("\(AlertText.recordLabel) \(record.correct)/\(record.total) (\(record.date.dateTimeString))")
         }
         let accuracy = String(format: "%.2f", statisticService.totalAccuracy)
-        lines.append("Средняя точность: \(accuracy)%")
+        lines.append("\(AlertText.accuracyLabel) \(accuracy)%")
 
         let model = AlertModel(
-            title: "Этот раунд окончен!",
+            title: AlertText.resultsTitle,
             message: lines.joined(separator: "\n"),
-            buttonText: "Сыграть еще раз"
+            buttonText: AlertText.replayButton
         ) { [weak self] in
             self?.startRound()
         }
         view?.showAlert(model)
     }
 }
+
+// MARK: - QuestionFactoryDelegate
 
 extension MovieQuizPresenter: QuestionFactoryDelegate {
     func didLoadDataFromServer() {

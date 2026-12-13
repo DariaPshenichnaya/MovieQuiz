@@ -16,10 +16,14 @@ struct MoviesLoader: MoviesLoading {
         case unavailableChart
     }
 
-    private let networkClient = NetworkClient()
+    private let networkClient: NetworkFetching
     private let apiKey: String?
 
-    init(apiKey: String? = ProcessInfo.processInfo.environment["IMDB_API_KEY"]) {
+    init(
+        networkClient: NetworkFetching = NetworkClient(),
+        apiKey: String? = ProcessInfo.processInfo.environment["IMDB_API_KEY"]
+    ) {
+        self.networkClient = networkClient
         self.apiKey = apiKey?.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 

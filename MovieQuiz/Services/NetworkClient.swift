@@ -1,6 +1,10 @@
 import Foundation
 
-struct NetworkClient {
+protocol NetworkFetching: Sendable {
+    func fetch(url: URL) async throws -> Data
+}
+
+struct NetworkClient: NetworkFetching {
     private enum NetworkError: LocalizedError {
         case invalidResponse
         case unexpectedStatus(Int)
